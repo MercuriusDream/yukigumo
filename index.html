@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Yukigumo | 雪雲</title>
+    <meta name="description" content="Independent defenders, each at their post. Add two words to your bug reports." />
+    <link rel="canonical" href="https://yukigumo.mercuriusdream.com/" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" />
+    <meta name="theme-color" content="#b4abd6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1f1e36" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="雪雲" />
+    <meta property="og:title" content="Project Yukigumo" />
+    <meta property="og:description" content="Independent defenders, each at their post. Add two words to your bug reports." />
+    <meta property="og:url" content="https://yukigumo.mercuriusdream.com/" />
+    <meta property="og:image" content="https://yukigumo.mercuriusdream.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@mercuriusdream" />
+    <link rel="icon" type="image/svg+xml" href="./src/assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="./src/assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script>
+      // Arriving from the home page: start on its plane, so the sky comes in from there.
+      try {
+        if (new URL(document.referrer).origin === 'https://mercuriusdream.com') document.documentElement.dataset.veil = '';
+      } catch {}
+    </script>
+    <!-- Without scripts the two words cannot be copied, so the copy mark is not shown. -->
+    <noscript><style>.copy-glyph { display: none; }</style></noscript>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // One frame on the home page's plane, then lift the veil.
+      requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.removeAttribute('data-veil')));
+    </script>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>

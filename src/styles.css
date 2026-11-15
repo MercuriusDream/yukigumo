@@ -1,0 +1,661 @@
+@font-face {
+  font-family: 'Zalando Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('./fonts/zalando-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Registered so the snow's script reads them as resolved values, whatever the scheme. */
+@property --cell {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 4px;
+}
+
+@property --snow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: white;
+}
+
+@property --snow-far {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: white;
+}
+
+@property --snow-behind {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: white;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* The page is a picture: sky above, snow below. Dusk in the light scheme, night in the dark one.
+     The sky is the one plane with colour, because it belongs to the picture. Controls are the same
+     planes as on mercuriusdream.com, tinted to sit in it.
+     Every pairing is measured: text 4.5:1 or better, marks and focus 3:1 or better, on each plane they meet. */
+  --sky: light-dark(oklch(0.763 0.062 294), oklch(0.25 0.045 285));
+  --plane-hover: light-dark(oklch(0.705 0.066 294), oklch(0.31 0.045 285));
+  --plane-active: light-dark(oklch(0.66 0.07 294), oklch(0.36 0.045 285));
+  --plane-raised: light-dark(oklch(0.975 0.008 298), oklch(0.33 0.045 285));
+  --plane-raised-hover: light-dark(oklch(0.925 0.02 296), oklch(0.385 0.045 285));
+  --plane-raised-active: light-dark(oklch(0.885 0.028 296), oklch(0.43 0.045 285));
+  /* The picture's snow is drawn in the raised plane's colour, so the footer stands on a plane the page
+     already has. These three follow the picture, which does not change with the contrast setting. */
+  --ground: light-dark(#f7f6fc, #33324c);
+  --ground-hover: light-dark(oklch(0.925 0.02 296), oklch(0.385 0.045 285));
+  --ground-active: light-dark(oklch(0.885 0.028 296), oklch(0.43 0.045 285));
+  --ink-1: light-dark(oklch(0.22 0.035 275), oklch(0.95 0.012 290));
+  --ink-2: light-dark(oklch(0.33 0.045 275), oklch(0.84 0.03 290));
+  --ink-boundary: light-dark(oklch(0.45 0.04 275), oklch(0.67 0.03 285));
+  --ink-inverse: light-dark(oklch(0.975 0.008 298), oklch(0.25 0.045 285));
+  --signal-focus: light-dark(oklch(0.38 0.19 268), oklch(0.78 0.13 265));
+  --snow: light-dark(oklch(0.985 0.005 298), oklch(0.9 0.02 290));
+  --snow-far: light-dark(oklch(0.885 0.03 296), oklch(0.56 0.04 288));
+  --snow-behind: light-dark(oklch(0.81 0.05 294), oklch(0.31 0.045 285));
+  /* The plane of mercuriusdream.com. The page rests on it for a moment when coming from or going there. */
+  --home-plane: light-dark(oklch(0.965 0.003 250), oklch(0.2 0.004 250));
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --control-height: 2.75rem;
+  --inset-control: var(--space-4);
+  --inset-control-compact: var(--space-3);
+  --radius: 0.1875rem;
+  --focus-width: 2px;
+  --control-edge-width: 0px;
+  --dur-feedback: 50ms;
+  --dur-fade: 90ms;
+  --dur-veil: 240ms;
+  --ease-morph: cubic-bezier(0.2, 0, 0, 1);
+
+  --font: 'Zalando Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-zh: 'Zalando Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --leading-body: 1.6;
+  --leading-name: 1.3;
+  --text-body: 400 1.0625rem / var(--leading-body) var(--font);
+  --text-name: 500 1.5rem / var(--leading-name) var(--font);
+  --column-top: clamp(0.5rem, 2vh, 3rem);
+
+  /* One cell is one pixel of the picture. Everything drawn in pixels is a whole number of cells:
+     a dot of the title is two, and the picture, the track and the snow share the grid.
+     In rem, so the picture grows with the reader's text. */
+  --cell: 0.25rem;
+  --dot: calc(var(--cell) * 2);
+  --reading-dot: 0.125rem;
+  --edge: clamp(2rem, 11vw, 12rem);
+
+  /* The picture, in cells. */
+  --scene-w: 640;
+  --scene-h: 152;
+  --track-w: 58;
+  --track-h: 48;
+  --footer-h: 17;
+  /* Sky kept clear between the last row and the footer, so text never meets the picture.
+     Beside the text the picture is only poles and low roofs. */
+  --clear: 30;
+}
+
+/* Whole pixels keep the dots sharp. The picture stands under the text, so the text's own height is
+   kept to whole pixels too: lines of 27px, not 27.2. Without round(), the pixels are a fraction soft
+   and nothing else changes. */
+@supports (width: round(1px, 1px)) {
+  :root {
+    --cell: round(0.25rem, 1px);
+    --reading-dot: round(0.125rem, 1px);
+    --edge: round(down, clamp(2rem, 11vw, 12rem), 1px);
+    --leading-body: round(1.6em, 1px);
+    --leading-name: round(1.3em, 1px);
+    --column-top: round(down, clamp(0.5rem, 2vh, 3rem), 1px);
+  }
+}
+
+/* Smaller cells where the picture has less room. Em, so larger text moves the breakpoints with it. */
+@media (max-width: 80em) {
+  :root {
+    --cell: 0.1875rem;
+  }
+
+  @supports (width: round(1px, 1px)) {
+    :root {
+      --cell: round(0.1875rem, 1px);
+    }
+  }
+}
+
+/* Too narrow for text beside the hill: the hill stands below the text instead, and the sky clears it. */
+@media (max-width: 68em) {
+  :root {
+    --clear: 108;
+  }
+}
+
+/* More contrast. Built, not darkened: the sky lightens or deepens away from the ink, the ink moves to
+   its extremes, and control edges and the focus ring thicken. Hover moves the same way as in the
+   standard scheme: darker on a light plane, lighter on a dark one. */
+@media (prefers-contrast: more) {
+  :root {
+    --sky: light-dark(oklch(0.84 0.045 294), oklch(0.17 0.035 285));
+    --plane-hover: light-dark(oklch(0.77 0.055 294), oklch(0.25 0.04 285));
+    --plane-active: light-dark(oklch(0.72 0.06 294), oklch(0.3 0.04 285));
+    --plane-raised: light-dark(oklch(1 0 0), oklch(0.28 0.04 285));
+    --plane-raised-hover: light-dark(oklch(0.93 0.02 296), oklch(0.34 0.04 285));
+    --plane-raised-active: light-dark(oklch(0.89 0.028 296), oklch(0.39 0.04 285));
+    --ink-1: light-dark(oklch(0.14 0.03 275), oklch(0.99 0.004 290));
+    --ink-2: light-dark(oklch(0.24 0.04 275), oklch(0.93 0.015 290));
+    --ink-boundary: light-dark(oklch(0.36 0.04 275), oklch(0.8 0.02 285));
+    --signal-focus: light-dark(oklch(0.33 0.19 268), oklch(0.84 0.1 265));
+    --snow-behind: light-dark(oklch(0.87 0.04 294), oklch(0.22 0.04 285));
+    --home-plane: light-dark(oklch(0.97 0.002 250), oklch(0.16 0.003 250));
+    --focus-width: 3px;
+    --control-edge-width: 2px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-width: 320px;
+  background: var(--sky);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-wrap: anywhere;
+  color: var(--ink-1);
+  background: var(--sky);
+  font: var(--text-body);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: default;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: default;
+}
+
+ul {
+  list-style: none;
+}
+
+::selection {
+  color: var(--ink-inverse);
+  background: var(--ink-1);
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--signal-focus);
+  outline-offset: 2px;
+}
+
+[lang='zh-CN'] {
+  font-family: var(--font-zh);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.app {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--sky);
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: 0 var(--inset-control);
+  border-radius: var(--radius);
+  clip-path: inset(50%);
+  color: var(--ink-inverse);
+  background: var(--ink-1);
+}
+
+.skip-link:focus-visible {
+  clip-path: none;
+}
+
+/* The veil. This site and mercuriusdream.com are different origins, so the browser cannot carry one
+   page into the other. Both rest on the home page's plane instead: with data-veil set, the sky turns
+   into that plane and everything on it fades. The page arrives veiled when it comes from home and
+   leaves veiled when it goes there. A change in place, so it stays under reduced motion. */
+html,
+body,
+.app {
+  transition: background-color var(--dur-veil) var(--ease-morph);
+}
+
+.snow,
+.stage,
+.ground {
+  transition: opacity var(--dur-veil) var(--ease-morph);
+}
+
+/* Leaving is quicker than arriving: the reader has already decided. */
+html[data-veil] {
+  --dur-veil: 160ms;
+}
+
+html[data-veil],
+html[data-veil] body,
+html[data-veil] .app {
+  background-color: var(--home-plane);
+}
+
+html[data-veil] .snow,
+html[data-veil] .stage,
+html[data-veil] .ground {
+  opacity: 0;
+}
+
+/* Falling snow, sized by its script to whole cells and held to the same corner as the picture. */
+.snow {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.stage {
+  position: relative;
+  z-index: 2;
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+
+/* Controls that are their own words or mark: the same chips as on the home page and its essay.
+   The pointer changes their plane and nothing else. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: 0 var(--inset-control);
+  border-radius: var(--radius);
+  color: var(--ink-1);
+  font: var(--text-body);
+  transition: background-color var(--dur-feedback) linear;
+}
+
+a.chip:hover {
+  background: var(--plane-hover);
+}
+
+a.chip:active {
+  background: var(--plane-active);
+  transition-duration: 0ms;
+}
+
+.chip.icon {
+  justify-content: center;
+  width: var(--control-height);
+  padding: 0;
+}
+
+.chip.icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+/* The way back to mercuriusdream.com, where the essay keeps its own. */
+.top {
+  margin-inline-start: calc(var(--space-2) * -1);
+  padding-top: var(--space-5);
+}
+
+.column {
+  width: min(30rem, 100%);
+  padding-top: var(--column-top);
+  padding-bottom: calc(var(--clear) * var(--cell));
+}
+
+/* The name, in dots. The reading sits centred over it, as it does on 霧雲. */
+.title-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--dot) * 1.5);
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* A whole number of pixels per dot, until the column is narrower than the word. Then it shrinks to fit. */
+.dots {
+  display: block;
+  width: calc(var(--w) * var(--unit));
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: var(--w) / var(--h);
+  fill: currentColor;
+}
+
+.title-kanji {
+  --unit: var(--dot);
+}
+
+.title-reading {
+  --unit: var(--reading-dot);
+  color: var(--ink-2);
+}
+
+.title-name {
+  display: block;
+  margin-top: var(--space-4);
+  font: var(--text-name);
+}
+
+/* Groups are set apart by twice the space that holds each one together. */
+.statement {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.statement p,
+.join p {
+  text-wrap: pretty;
+  white-space: pre-line;
+}
+
+.join {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* Rows, as on the home page. Their planes hang outside the ink line, so every label starts on the text's edge. */
+.rows {
+  display: grid;
+  gap: 2px;
+  margin-inline: calc(var(--inset-control-compact) * -1);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--space-4);
+  align-items: center;
+  column-gap: var(--space-2);
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--inset-control-compact);
+  border-radius: var(--radius);
+  color: var(--ink-1);
+  background: var(--plane-raised);
+  box-shadow: inset 0 0 0 var(--control-edge-width) var(--ink-boundary);
+  font: var(--text-body);
+  text-align: start;
+  transition: background-color var(--dur-feedback) linear;
+}
+
+.row:hover {
+  background: var(--plane-raised-hover);
+}
+
+.row:active {
+  background: var(--plane-raised-active);
+  transition-duration: 0ms;
+}
+
+.row:focus-visible {
+  z-index: 1;
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+.row svg {
+  width: var(--space-4);
+  height: var(--space-4);
+  overflow: visible;
+  color: var(--ink-2);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+/* The arrow grows a little toward where it points, as on the home page. */
+a.row svg {
+  transform-origin: bottom left;
+  transition: transform var(--dur-fade) ease-out;
+}
+
+a.row:hover svg,
+a.row:focus-visible svg {
+  transform: scale(1.1);
+}
+
+/* A label and its detail share the row, and part onto two lines where the row is too narrow for both. */
+.row-text {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--space-4);
+  min-width: 0;
+}
+
+.row-detail {
+  color: var(--ink-2);
+}
+
+/* Two sheets. Copied, the back sheet tucks under the front one and the front one opens into a tick:
+   the same strokes in a new shape, not one picture swapped for another. */
+.copy-front {
+  transition: d var(--dur-fade) var(--ease-morph);
+}
+
+.copy-back {
+  transition:
+    transform var(--dur-fade) var(--ease-morph),
+    opacity var(--dur-fade) linear;
+}
+
+.row[data-state='copied'] .copy-glyph {
+  color: var(--ink-1);
+}
+
+.row[data-state='copied'] .copy-back {
+  opacity: 0;
+  transform: translate(3px, 3px);
+}
+
+.copy-status:not(.visually-hidden) {
+  padding: var(--space-2) var(--inset-control-compact);
+}
+
+/* The picture stands on the bottom edge and against the right one. Its sky is transparent, so the page's
+   sky is its sky. To its left, on screens wider than the picture, open track repeats: the tile is laid
+   from the same edge on the same spacing, so its poles fall exactly behind the picture's own.
+   The footer stands on the picture's snow, under the track. Where the footer needs more room than the
+   picture gives, plain snow carries on below it. */
+.ground {
+  position: relative;
+  background: linear-gradient(to bottom, transparent calc(var(--footer-h) * var(--cell)), var(--ground) 0);
+}
+
+.scene {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% - var(--footer-h) * var(--cell));
+  z-index: 0;
+  height: calc(var(--scene-h) * var(--cell));
+  background:
+    url('./assets/scene-dusk.png') right bottom / calc(var(--scene-w) * var(--cell))
+      calc(var(--scene-h) * var(--cell)) no-repeat,
+    url('./assets/track-dusk.png') right bottom / calc(var(--track-w) * var(--cell))
+      calc(var(--track-h) * var(--cell)) repeat-x;
+  image-rendering: pixelated;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .scene {
+    background-image: url('./assets/scene-night.png'), url('./assets/track-night.png');
+  }
+}
+
+/* The same footer as the home page, at the same edge. */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: var(--space-1) 0;
+  max-width: 100rem;
+  min-height: calc(var(--footer-h) * var(--cell));
+  margin-inline: auto;
+  padding-inline: calc(var(--edge) - var(--inset-control));
+}
+
+.site-footer .handle,
+.site-footer .icp {
+  color: var(--ink-2);
+}
+
+.site-footer a.chip:hover {
+  background: var(--ground-hover);
+}
+
+.site-footer a.chip:active {
+  background: var(--ground-active);
+}
+
+/* The only colour outside the picture waits for the pointer. */
+.emoji {
+  filter: grayscale(1);
+  transition: filter var(--dur-fade) linear;
+}
+
+.egg:hover .emoji,
+.egg:focus-visible .emoji {
+  filter: none;
+}
+
+@media (max-width: 40em) {
+  :root {
+    --edge: 2rem;
+  }
+
+  /* The footer takes two lines here; the second stands clear of the page's end. */
+  .site-footer {
+    padding-bottom: var(--space-3);
+  }
+}
+
+/* The narrowest screens give the rows a little more width. */
+@media (max-width: 22.5em) {
+  :root {
+    --edge: 1.5rem;
+  }
+}
+
+/* Forced colours replace the palette the picture was drawn for, and remove the rows' planes,
+   so each row takes an edge instead. */
+@media (forced-colors: active) {
+  .scene,
+  .snow {
+    display: none;
+  }
+
+  .ground {
+    background: none;
+  }
+
+  .row {
+    border: 1px solid ButtonText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-front,
+  .copy-back {
+    transition-property: opacity;
+  }
+
+  .row[data-state='copied'] .copy-back {
+    transform: none;
+  }
+
+  a.row svg {
+    transition: none;
+  }
+
+  a.row:hover svg,
+  a.row:focus-visible svg {
+    transform: none;
+  }
+}
+
+@media print {
+  .scene,
+  .snow {
+    display: none;
+  }
+
+  .ground {
+    background: none;
+  }
+}

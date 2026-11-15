@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment files
+.env
+.env.*
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+.cache/
+
+# Local tool artifacts
+.claude/
+.playwright-cli/
+.playwright-mcp/
+
+# Root-level debug screenshots (does not affect public/ or src/assets/)
+/*.png
