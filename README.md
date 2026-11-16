@@ -19,7 +19,7 @@ bun run preview  # builds, then serves dist/ the way GitHub Pages will
 | `src/App.jsx` | The page. |
 | `src/styles.css` | All styles and colour tokens, for light, dark and both contrast settings. |
 | `src/snow.js` | The falling snow. Background only; it holds still under reduced motion. |
-| `src/veil.js` | The handover to and from mercuriusdream.com. |
+| `src/veil.js` | The handover to and from mercuriusdream.com, and the fetching of the home page ahead of the press. |
 | `src/pixel-text.js` | 雪雲 and ゆきぐも as dot-matrix paths. Generated. |
 | `src/assets/` | The pixel scene, dusk and night, and the icons. Generated. |
 | `scripts/scene.js` | Draws the scene and the link-preview card. `bun run scene` regenerates them. |

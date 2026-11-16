@@ -1,7 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.jsx';
-import { unveilOnReturn } from './veil.js';
+import { HOME } from './content.js';
+import { readyAhead, unveilOnReturn } from './veil.js';
 
 const root = document.getElementById('root');
 const app = (
@@ -16,3 +17,4 @@ if (root.hasChildNodes()) hydrateRoot(root, app);
 else createRoot(root).render(app);
 
 unveilOnReturn();
+readyAhead(HOME);
