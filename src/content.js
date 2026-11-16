@@ -4,10 +4,11 @@ export const CREDIT = `(${MARK})`;
 export const EMAIL = 'yukigumo@mercuriusdream.com';
 export const HOME = 'https://mercuriusdream.com/';
 
-// A line break inside a paragraph is kept as one.
+// A line break inside a paragraph is kept as one. A word between asterisks is stressed: the page
+// sets it in italics, and llms.txt keeps the asterisks, which say the same in Markdown.
 export const STATEMENT = [
-  'Closed security is bad. In Daybreak and Glasswing, a big AI lab decides who gets to defend.',
-  `I am independent, and I have earned over 10 million KRW in bounties.\nI ask you to join ${MARK}. It shows that every independent defender is at their post, independent of big AI labs and industry.`,
+  "Closed security *programs* leave most of the people out, including myself, whilst they try to look like they're *the* guardians of the Internet.",
+  `I ask you to join ${MARK}. It shows that every independent defender is at their post, independent of big AI labs and industry.`,
 ];
 export const HOW = `Please put ${CREDIT} after your name in the credits of your bug reports. Nothing else.`;
 

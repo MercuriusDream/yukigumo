@@ -22,6 +22,11 @@ function Dots({ glyphs, className, label }) {
   );
 }
 
+// The words of content.js, with each word between asterisks set as stressed.
+function stressed(text) {
+  return text.split(/\*(.+?)\*/).map((part, index) => (index % 2 ? <em key={index}>{part}</em> : part));
+}
+
 // The falling snow. It is drawn behind everything and takes no input.
 function Snow() {
   const canvas = useRef(null);
@@ -131,12 +136,12 @@ export default function App() {
 
           <div className="statement">
             {STATEMENT.map((paragraph) => (
-              <p key={paragraph} data-shelter>{paragraph}</p>
+              <p key={paragraph} data-shelter>{stressed(paragraph)}</p>
             ))}
           </div>
 
           <div className="join">
-            <p data-shelter>{HOW}</p>
+            <p data-shelter>{stressed(HOW)}</p>
             <ul className="rows" data-shelter>
               <li>
                 <CopyRow text={CREDIT} />
