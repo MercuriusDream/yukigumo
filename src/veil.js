@@ -1,7 +1,8 @@
 // Moving between this site and the home page. The two are different origins, so the browser cannot
-// carry one page into the other. Instead both rest on the home page's plane: this page fades onto
-// it before leaving, and arrives on it before the sky comes in. The veil is the data-veil attribute
-// on <html>; the stylesheet does the rest, and index.html sets and clears it on arrival.
+// carry one page into the other. They hand over on this page's sky: its contents fade before
+// leaving, and arrive after the bare sky. The home page does the rest with the row that opens this
+// site, whose plane grows into the sky and collapses out of it. The veil is the data-veil attribute
+// on <html>; the stylesheet does the fading, and index.html sets and clears it on arrival.
 
 const LEAVE_MS = 170;
 

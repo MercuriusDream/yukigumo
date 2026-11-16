@@ -23,9 +23,10 @@
     <link rel="apple-touch-icon" href="./src/assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="./src/styles.css" />
     <script>
-      // Arriving from the home page: start on its plane, so the sky comes in from there.
+      // Arriving from the home page, whose row has grown into this sky: start as bare sky.
       try {
-        if (new URL(document.referrer).origin === 'https://mercuriusdream.com') document.documentElement.dataset.veil = '';
+        const arriving = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+        if (arriving && new URL(document.referrer).origin === 'https://mercuriusdream.com') document.documentElement.dataset.veil = '';
       } catch {}
     </script>
     <!-- Without scripts the two words cannot be copied, so the copy mark is not shown. -->
@@ -34,7 +35,7 @@
   <body>
     <div id="root"></div>
     <script>
-      // One frame on the home page's plane, then lift the veil.
+      // One frame of bare sky, then lift the veil.
       requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.removeAttribute('data-veil')));
     </script>
     <script type="module" src="./src/main.jsx"></script>

@@ -60,7 +60,6 @@
   --snow-far: light-dark(oklch(0.885 0.03 296), oklch(0.56 0.04 288));
   --snow-behind: light-dark(oklch(0.81 0.05 294), oklch(0.31 0.045 285));
   /* The plane of mercuriusdream.com. The page rests on it for a moment when coming from or going there. */
-  --home-plane: light-dark(oklch(0.965 0.003 250), oklch(0.2 0.004 250));
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -159,7 +158,6 @@
     --ink-boundary: light-dark(oklch(0.36 0.04 275), oklch(0.8 0.02 285));
     --signal-focus: light-dark(oklch(0.33 0.19 268), oklch(0.84 0.1 265));
     --snow-behind: light-dark(oklch(0.87 0.04 294), oklch(0.22 0.04 285));
-    --home-plane: light-dark(oklch(0.97 0.002 250), oklch(0.16 0.003 250));
     --focus-width: 3px;
     --control-edge-width: 2px;
   }
@@ -267,15 +265,11 @@ ul {
 }
 
 /* The veil. This site and mercuriusdream.com are different origins, so the browser cannot carry one
-   page into the other. Both rest on the home page's plane instead: with data-veil set, the sky turns
-   into that plane and everything on it fades. The page arrives veiled when it comes from home and
-   leaves veiled when it goes there. A change in place, so it stays under reduced motion. */
-html,
-body,
-.app {
-  transition: background-color var(--dur-veil) var(--ease-morph);
-}
-
+   page into the other. They hand over on this page's sky instead. Leaving, everything on the sky
+   fades and the home page starts under a plane of this colour, which collapses into the row that
+   opens this site. Arriving, that row's plane has grown into this colour, and the page starts as
+   bare sky and brings its contents in. Changes in place, so they stay under reduced motion.
+   The home page keeps its copy of the sky in its public/morph.css. */
 .snow,
 .stage,
 .ground {
@@ -285,12 +279,6 @@ body,
 /* Leaving is quicker than arriving: the reader has already decided. */
 html[data-veil] {
   --dur-veil: 160ms;
-}
-
-html[data-veil],
-html[data-veil] body,
-html[data-veil] .app {
-  background-color: var(--home-plane);
 }
 
 html[data-veil] .snow,
