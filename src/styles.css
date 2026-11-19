@@ -312,6 +312,14 @@ html[data-veil] .ground {
 .stage {
   position: relative;
   z-index: 2;
+  display: grid;
+  grid-template-areas:
+    'top top'
+    'column cves';
+  grid-template-columns: minmax(0, 30rem) minmax(16rem, 22rem);
+  align-items: start;
+  justify-content: space-between;
+  column-gap: var(--space-7);
   flex: 1 0 auto;
   width: 100%;
   max-width: 100rem;
@@ -359,11 +367,13 @@ a.chip:active {
 
 /* The way back to mercuriusdream.com, where the essay keeps its own. */
 .top {
+  grid-area: top;
   margin-inline-start: calc(var(--space-2) * -1);
   padding-top: var(--space-5);
 }
 
 .column {
+  grid-area: column;
   width: min(30rem, 100%);
   padding-top: var(--column-top);
   padding-bottom: calc(var(--clear) * var(--cell));
@@ -402,6 +412,13 @@ a.chip:active {
   display: block;
   margin-top: var(--space-4);
   font: var(--text-name);
+}
+
+.cves {
+  grid-area: cves;
+  width: 100%;
+  padding-top: var(--column-top);
+  padding-bottom: var(--space-8);
 }
 
 /* Groups are set apart by twice the space that holds each one together. */
@@ -455,6 +472,13 @@ a.chip:active {
 .row:active {
   background: var(--plane-raised-active);
   transition-duration: 0ms;
+}
+
+.row-static,
+.row-static:hover,
+.row-static:active {
+  color: var(--ink-2);
+  background: var(--plane-raised);
 }
 
 .row:focus-visible {
@@ -592,6 +616,33 @@ a.row:focus-visible svg {
 .egg:hover .emoji,
 .egg:focus-visible .emoji {
   filter: none;
+}
+
+@media (max-width: 68em) {
+  .stage {
+    grid-template-areas:
+      'top'
+      'column'
+      'cves';
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .column {
+    padding-bottom: 0;
+  }
+
+  .cves {
+    max-width: 30rem;
+    padding-top: var(--space-7);
+    padding-bottom: calc(var(--clear) * var(--cell));
+  }
+
+  .cve-list {
+    max-height: calc(var(--control-height) * 4 + 6px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
 }
 
 @media (max-width: 40em) {

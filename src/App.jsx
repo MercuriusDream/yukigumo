@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CREDIT, EMAIL, HOME, HOW, MARK, STATEMENT } from './content.js';
+import { CREDIT, CVES, EMAIL, HOME, HOW, MARK, STATEMENT } from './content.js';
 import { READING, TITLE } from './pixel-text.js';
 import { startSnow } from './snow.js';
 import { leaveTo } from './veil.js';
@@ -160,6 +160,22 @@ export default function App() {
             </ul>
           </div>
         </main>
+
+        <aside className="cves" aria-label="CVEs">
+          <ul className="rows cve-list" data-shelter>
+            {CVES.map(({ id, url }) => (
+              <li key={id}>
+                <a className="row" href={url} target="_blank" rel="noopener noreferrer">
+                  <span className="row-name">{id}</span>
+                  <Arrow />
+                </a>
+              </li>
+            ))}
+            <li className="row row-static">
+              <span className="row-name">More to come...</span>
+            </li>
+          </ul>
+        </aside>
       </div>
 
       {/* The picture, and the footer standing on its snow: the same footer as the home page. */}

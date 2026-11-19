@@ -3,6 +3,9 @@ export const MARK = 'Project Yukigumo';
 export const CREDIT = `(${MARK})`;
 export const EMAIL = 'yukigumo@mercuriusdream.com';
 export const HOME = 'https://mercuriusdream.com/';
+export const CVES = [
+  { id: 'CVE-2026-106340', url: 'https://nvd.nist.gov/vuln/detail/cve-2026-106340' },
+];
 
 // A line break inside a paragraph is kept as one. A word between asterisks is stressed: the page
 // sets it in italics, and llms.txt keeps the asterisks, which say the same in Markdown.
@@ -19,6 +22,7 @@ export const llmsTxt = () =>
     '雪雲 (ゆきぐも)',
     ...STATEMENT.map((paragraph) => paragraph.replace('\n', '  \n')),
     HOW,
+    ...CVES.map(({ id, url }) => `[${id}](${url})`),
     `Inquiries: ${EMAIL}`,
     `[@mercuriusdream](${HOME})`,
   ].join('\n\n') + '\n';
