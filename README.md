@@ -40,3 +40,7 @@ The custom domain is set once in the repository's Pages settings. Pages ignores 
 
 - [Zalando Sans](https://github.com/zalando/sans), SIL Open Font License 1.1. The licence is in `src/fonts/`.
 - Dot-matrix glyph shapes from [DotGothic16](https://github.com/fontworks-fonts/DotGothic16) by Fontworks Inc., SIL Open Font License 1.1.
+
+## Todo
+
+- Maybe rename to Project Teruteru, since the work is OSS vulnerabilities found with accessible models.
