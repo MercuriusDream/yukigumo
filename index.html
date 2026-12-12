@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Project Yukigumo | 雪雲</title>
-    <meta name="description" content="Independent defenders, each at their post. Add two words to your bug reports." />
+    <meta name="description" content="Project Yukigumo is a shared credit for independent security researchers. See why it exists and how to add it after your name." />
     <link rel="canonical" href="https://yukigumo.mercuriusdream.com/" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" />
     <meta name="theme-color" content="#b4abd6" media="(prefers-color-scheme: light)" />
@@ -12,7 +12,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="雪雲" />
     <meta property="og:title" content="Project Yukigumo" />
-    <meta property="og:description" content="Independent defenders, each at their post. Add two words to your bug reports." />
+    <meta property="og:description" content="Project Yukigumo is a shared credit for independent security researchers. See why it exists and how to add it after your name." />
     <meta property="og:url" content="https://yukigumo.mercuriusdream.com/" />
     <meta property="og:image" content="https://yukigumo.mercuriusdream.com/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -30,7 +30,12 @@
       } catch {}
     </script>
     <!-- Without scripts the two words cannot be copied, so the copy mark is not shown. -->
-    <noscript><style>.copy-glyph { display: none; }</style></noscript>
+    <noscript>
+      <style>
+        .copy-glyph, .preview-input { display: none; }
+        button[data-state] { user-select: text; }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

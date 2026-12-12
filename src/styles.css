@@ -196,7 +196,7 @@ body {
   min-height: 100svh;
   overflow-wrap: anywhere;
   color: var(--ink-1);
-  background: var(--sky);
+  background: var(--ground);
   font: var(--text-body);
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
@@ -284,7 +284,9 @@ ul {
    The home page keeps its copy of the sky in its public/morph.css. */
 .snow,
 .stage,
-.ground {
+.ground,
+.notes,
+.site-footer {
   transition: opacity var(--dur-veil) var(--ease-morph);
 }
 
@@ -295,7 +297,9 @@ html[data-veil] {
 
 html[data-veil] .snow,
 html[data-veil] .stage,
-html[data-veil] .ground {
+html[data-veil] .ground,
+html[data-veil] .notes,
+html[data-veil] .site-footer {
   opacity: 0;
 }
 
@@ -368,11 +372,32 @@ a.chip:active {
 /* The way back to mercuriusdream.com, where the essay keeps its own. */
 .top {
   grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-inline-end: calc(-1 * var(--inset-control));
   margin-inline-start: calc(var(--space-2) * -1);
   padding-top: var(--space-5);
 }
 
+.jump {
+  gap: var(--space-2);
+}
+
+.jump svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.3;
+}
+
 .column {
+  scroll-margin-top: 6rem;
   grid-area: column;
   width: min(30rem, 100%);
   padding-top: var(--column-top);
@@ -414,11 +439,23 @@ a.chip:active {
   font: var(--text-name);
 }
 
+.summary {
+  color: var(--ink-2);
+  margin-top: var(--space-2);
+  text-wrap: pretty;
+}
+
+.cves h2 {
+  font: var(--text-body);
+  font-weight: 500;
+  margin-bottom: var(--space-3);
+}
+
 .cves {
   grid-area: cves;
   width: 100%;
   padding-top: var(--column-top);
-  padding-bottom: var(--space-8);
+  padding-bottom: calc(108 * var(--cell));
 }
 
 /* Groups are set apart by twice the space that holds each one together. */
@@ -550,11 +587,10 @@ a.row:focus-visible svg {
 /* The picture stands on the bottom edge and against the right one. Its sky is transparent, so the page's
    sky is its sky. To its left, on screens wider than the picture, open track repeats: the tile is laid
    from the same edge on the same spacing, so its poles fall exactly behind the picture's own.
-   The footer stands on the picture's snow, under the track. Where the footer needs more room than the
-   picture gives, plain snow carries on below it. */
+   The picture ends in a strip of snow, which continues under the longer text and footer. */
 .ground {
   position: relative;
-  background: linear-gradient(to bottom, transparent calc(var(--footer-h) * var(--cell)), var(--ground) 0);
+  height: calc(var(--footer-h) * var(--cell));
 }
 
 .scene {
@@ -576,6 +612,193 @@ a.row:focus-visible svg {
 @media (prefers-color-scheme: dark) {
   .scene {
     background-image: url('./assets/scene-night.png'), url('./assets/track-night.png');
+  }
+}
+
+/* The rest of the page sits on the snow. Keeping it outside .app keeps the snow
+   canvas the size of the landscape, even with every answer expanded. */
+.notes {
+  display: grid;
+  grid-template-columns: minmax(15rem, 20rem) minmax(0, 38rem);
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-7);
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: var(--space-7) var(--edge) var(--space-8);
+}
+
+.contents {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  position: sticky;
+  top: var(--space-7);
+}
+
+.contents .title-kanji {
+  --unit: var(--cell);
+  margin-bottom: var(--space-4);
+}
+
+.notes .chip {
+  margin-inline-start: calc(-1 * var(--inset-control));
+}
+
+.notes .chip:hover {
+  background: var(--ground-hover);
+}
+
+.notes .chip:active {
+  background: var(--ground-active);
+}
+
+.chapters section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  text-wrap: pretty;
+}
+
+.chapters section + section {
+  margin-top: var(--space-8);
+}
+
+.chapters h2 {
+  font: var(--text-name);
+  font-size: clamp(1.5rem, 2vw, 1.875rem);
+  text-wrap: balance;
+  scroll-margin-top: var(--space-7);
+}
+
+.chapters a:not(.chip) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.chapters a:not(.chip):hover {
+  text-decoration-thickness: 2px;
+}
+
+.chapters figure {
+  padding-inline-start: var(--space-5);
+  margin-block: var(--space-2);
+  border-inline-start: var(--space-1) solid var(--ink-boundary);
+}
+
+.chapters blockquote {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.chapters figcaption,
+#preview-note {
+  margin-top: var(--space-1);
+  color: var(--ink-2);
+  font-size: 1rem;
+}
+
+.preview {
+  min-width: 0;
+  padding-block: var(--space-2);
+}
+
+.preview label {
+  font-weight: 500;
+}
+
+.preview input {
+  display: block;
+  margin-block: var(--space-2);
+  padding: var(--space-2) var(--inset-control-compact);
+  min-height: var(--control-height);
+  width: 100%;
+  border: 1px solid var(--ink-boundary);
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: var(--ink-1);
+  font: inherit;
+}
+
+.preview input::placeholder {
+  color: var(--ink-2);
+}
+
+.preview .row {
+  margin-top: var(--space-3);
+  background: var(--ground-hover);
+}
+
+.preview .example {
+  display: block;
+}
+
+.preview button:is(:hover, :active) {
+  background: var(--ground-active);
+}
+
+.record-links {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.record-links a {
+  font-weight: 500;
+}
+
+.record-links p {
+  margin-top: var(--space-1);
+}
+
+.questions details {
+  border-block-end: 1px solid color-mix(in srgb, var(--ink-boundary) 35%, transparent);
+}
+
+.questions summary {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--space-4);
+  cursor: pointer;
+  font-weight: 500;
+  list-style: none;
+}
+
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.questions summary::after {
+  content: '';
+  flex: none;
+  width: 0.56rem;
+  height: 0.56rem;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: translate(-0.25rem, -0.125rem) rotate(45deg);
+}
+
+.questions details[open] summary::after {
+  transform: translate(-0.25rem, 0.125rem) rotate(225deg);
+}
+
+.questions p {
+  padding-bottom: var(--space-4);
+}
+
+.back {
+  margin-top: var(--space-6);
+}
+
+.back svg {
+  transform: rotate(180deg);
+}
+
+@media (max-height: 25em) {
+  .contents {
+    position: static;
   }
 }
 
@@ -627,6 +850,15 @@ a.row:focus-visible svg {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .notes {
+    grid-template-columns: minmax(0, 38rem);
+    padding-block-start: var(--space-6);
+  }
+
+  .contents {
+    display: none;
+  }
+
   .column {
     padding-bottom: 0;
   }
@@ -641,7 +873,6 @@ a.row:focus-visible svg {
     max-height: calc(var(--control-height) * 4 + 6px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-gutter: stable;
   }
 }
 
@@ -672,7 +903,7 @@ a.row:focus-visible svg {
   }
 
   .ground {
-    background: none;
+    display: none;
   }
 
   .row {
@@ -701,12 +932,16 @@ a.row:focus-visible svg {
 }
 
 @media print {
+  .contents,
+  .jump,
+  .preview-input,
+  .copy-glyph,
   .scene,
   .snow {
     display: none;
   }
 
   .ground {
-    background: none;
+    display: none;
   }
 }

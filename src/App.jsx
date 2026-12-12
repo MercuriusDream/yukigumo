@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { CREDIT, CVES, EMAIL, HOME, HOW, MARK, STATEMENT } from './content.js';
+import {
+  ABOUT, AUTHOR, CONTACT, CREDIT, EMAIL, EXAMPLE, HOME, HOW, JOIN, MARK, QUESTIONS, RECORDS,
+  RECORDS_TITLE, RELEASE, SECTIONS, STATEMENT, SUMMARY, WORK,
+} from './content.js';
 import { READING, TITLE } from './pixel-text.js';
 import { startSnow } from './snow.js';
 import { leaveTo } from './veil.js';
@@ -107,13 +110,127 @@ function goHome(event) {
   leaveTo(HOME);
 }
 
-export default function App() {
+function Records() {
+  return (
+    <ul className="rows cve-list" data-shelter>
+      {RECORDS.map(({ id, url }) => (
+        <li key={id}>
+          <a className="row" href={url} target="_blank" rel="noopener noreferrer">
+            <span className="row-name">{id}</span>
+            <Arrow />
+          </a>
+        </li>
+      ))}
+      <li className="row row-static">
+        <span className="row-name">More to come...</span>
+      </li>
+    </ul>
+  );
+}
+
+function CreditPreview() {
+  const [name, setName] = useState('');
+  const credit = `${name.trim()} ${CREDIT}`;
+  return (
+    <div className="preview">
+      <div className="preview-input">
+        <label htmlFor="name">{JOIN.label}</label>
+        <input
+          id="name"
+          type="text"
+          autoComplete="off"
+          spellCheck={false}
+          dir="auto"
+          placeholder={AUTHOR}
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          aria-describedby="preview-note"
+        />
+        <p id="preview-note">{JOIN.note}</p>
+      </div>
+      {name.trim() ? (
+        <CopyRow text={credit} key={credit} />
+      ) : (
+        <p className="row example"><span>{JOIN.example} · {EXAMPLE}</span></p>
+      )}
+    </div>
+  );
+}
+
+function ProjectNotes() {
+  return (
+    <div className="notes">
+      <nav aria-label="About the project" className="contents">
+        <Dots glyphs={TITLE} className="dots title-kanji" />
+        {Object.entries(SECTIONS).map(([id, { title }]) => (
+          <a className="chip" href={`#${id}`} key={id}>{title}</a>
+        ))}
+      </nav>
+      <div className="chapters">
+        <section aria-labelledby="about">
+          <h2 id="about">{ABOUT.title}</h2>
+          <p>{ABOUT.introduction}</p>
+          <figure>
+            <blockquote cite={RELEASE.url}>{RELEASE.credit}</blockquote>
+            <figcaption>
+              <a href={RELEASE.url}>{RELEASE.label}</a>
+            </figcaption>
+          </figure>
+          {ABOUT.paragraphs.map((paragraph) => <p key={paragraph}>{stressed(paragraph)}</p>)}
+        </section>
+
+        <section aria-labelledby="credit">
+          <h2 id="credit">{JOIN.title}</h2>
+          <p>{JOIN.paragraphs[0]}</p>
+          <CreditPreview />
+          <p>{JOIN.paragraphs[1]}</p>
+        </section>
+
+        <section aria-labelledby="records">
+          <h2 id="records">{WORK.title}</h2>
+          <p>{WORK.intro}</p>
+          <ul className="record-links">
+            {RECORDS.map(({ id, url, note }) => (
+              <li key={id}>
+                <a href={url}>{id}</a>
+                <p>{note}</p>
+              </li>
+            ))}
+          </ul>
+          <p>{WORK.closing}</p>
+        </section>
+
+        <section aria-labelledby="questions">
+          <h2 id="questions">{QUESTIONS.title}</h2>
+          <div className="questions">
+            {QUESTIONS.items.map(({ question, answer }) => (
+              <details key={question}>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+          <p>{CONTACT} <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        </section>
+        <a href="#top" className="chip jump back">Back to the top<Down /></a>
+      </div>
+    </div>
+  );
+}
+
+function Down() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 2v11M3 8l5 5 5-5" />
+    </svg>
+  );
+}
+
+function Landscape() {
   const [user, host] = EMAIL.split('@');
 
   return (
-    <div className="app">
-      <a className="skip-link" href="#main">Skip to content</a>
-
+    <div id="top" className="app">
       <Snow />
 
       <div className="stage">
@@ -123,9 +240,10 @@ export default function App() {
               <path d="M13 8H3M7 4 3 8l4 4" />
             </svg>
           </a>
+          <a href="#about" className="chip jump" data-shelter>About the project<Down /></a>
         </header>
 
-        <main className="column" id="main">
+        <div className="column" id="main">
           <h1>
             <span className="title-mark" data-shelter>
               <Dots glyphs={READING} className="dots title-reading" />
@@ -133,6 +251,7 @@ export default function App() {
             </span>
             <span className="title-name" data-shelter>{MARK}</span>
           </h1>
+          <p className="summary" data-shelter>{SUMMARY}</p>
 
           <div className="statement">
             {STATEMENT.map((paragraph) => (
@@ -159,38 +278,38 @@ export default function App() {
               </li>
             </ul>
           </div>
-        </main>
+        </div>
 
-        <aside className="cves" aria-label="CVEs">
-          <ul className="rows cve-list" data-shelter>
-            {CVES.map(({ id, url }) => (
-              <li key={id}>
-                <a className="row" href={url} target="_blank" rel="noopener noreferrer">
-                  <span className="row-name">{id}</span>
-                  <Arrow />
-                </a>
-              </li>
-            ))}
-            <li className="row row-static">
-              <span className="row-name">More to come...</span>
-            </li>
-          </ul>
+        <aside className="cves" aria-labelledby="public-records">
+          <h2 id="public-records" data-shelter>{RECORDS_TITLE}</h2>
+          <Records />
         </aside>
       </div>
 
-      {/* The picture, and the footer standing on its snow: the same footer as the home page. */}
       <div className="ground">
         <div className="scene" aria-hidden="true" />
-        <footer className="site-footer" data-shelter>
-          <span className="chip handle">@mercuriusdream</span>
-          <a className="chip icp" href="https://icp.gov.moe/?keyword=20260535" target="_blank" rel="noopener noreferrer">
-            <span lang="zh-CN">萌ICP备20260535号</span>
-          </a>
-          <a className="chip egg" href="https://mizukiakiyama.com" target="_blank" rel="noopener noreferrer" aria-label="Smirnova Oyama is cute">
-            <span className="emoji">🍥</span>
-          </a>
-        </footer>
       </div>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <main>
+        <Landscape />
+        <ProjectNotes />
+      </main>
+      <footer className="site-footer">
+        <span className="chip handle">@mercuriusdream</span>
+        <a className="chip icp" href="https://icp.gov.moe/?keyword=20260535" target="_blank" rel="noopener noreferrer">
+          <span lang="zh-CN">萌ICP备20260535号</span>
+        </a>
+        <a className="chip egg" href="https://mizukiakiyama.com" target="_blank" rel="noopener noreferrer" aria-label="Smirnova Oyama is cute">
+          <span className="emoji">🍥</span>
+        </a>
+      </footer>
+    </>
   );
 }
